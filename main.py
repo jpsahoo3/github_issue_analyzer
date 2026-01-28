@@ -189,47 +189,6 @@ async def scan_repo(req: ScanRequest):
 # -------------------------
 # /analyze Endpoint
 # -------------------------
-# @app.post("/analyze")
-# def analyze_issues(req: AnalyzeRequest):
-#     session = SessionLocal()
-#     issues = session.query(Issue).filter(Issue.repo == req.repo).all()
-#     session.close()
-
-#     if not issues:
-#         raise HTTPException(404, "Repo not scanned or no issues cached")
-
-#     issue_text = ""
-#     for i, issue in enumerate(issues[:40]):
-#         issue_text += f"""
-#             Issue {i+1}
-#             Title: {issue.title}
-#             Body: {issue.body}
-#             Body = (issue.body or "")[:MAX_BODY_CHARS]
-#             URL: {issue.html_url}
-#             """
-
-#         final_prompt = f"""
-#             You are a senior open-source maintainer.
-
-#             Task:
-#             {req.prompt}
-
-#             GitHub Issues:
-#             {issue_text}
-
-#             Give a concise, actionable analysis.
-#             """
-
-#     try:
-#         analysis = call_ollama(final_prompt)
-#     except Exception as e:
-#         raise HTTPException(
-#             status_code=504,
-#             detail=f"Analysis failed: {str(e)}"
-#         )
-
-#     return {"analysis": analysis}
-
 @app.post("/analyze")
 def analyze_issues(req: AnalyzeRequest):
     session = SessionLocal()
